@@ -649,7 +649,7 @@
 
         function spawnDrone() {
           var w = 34 + Math.random() * 14;
-          drones.push({ x: 30 + Math.random() * (W - 60), y: -30, w: w, h: w * 0.62, vy: (2.1 + Math.random() * 1.4) * speed, sway: Math.random() * Math.PI * 2, swayAmp: Math.random() * 0.7 });
+          drones.push({ x: 30 + Math.random() * (W - 60), y: -30, w: w, h: w * 0.62, vy: (1.8 + Math.random() * 1.0) * speed, sway: Math.random() * Math.PI * 2, swayAmp: Math.random() * 0.7 });
         }
         function spawnStar() {
           stars.push({ x: 24 + Math.random() * (W - 48), y: -20, r: 11, vy: 2.4 * speed, spin: Math.random() * Math.PI });
@@ -795,7 +795,7 @@
           }
           if (state !== "playing") { draw(); loopOn = true; requestAnimationFrame(step); return; }
 
-          speed = 1 + Math.min(2.2, frame / 2400);
+          speed = 1 + Math.min(1.3, frame / 3600);
           // ship movement
           var accel = 0.9, maxV = 7;
           if (keys.left) ship.vx -= accel;
@@ -814,7 +814,7 @@
           ship.y = Math.max(70, Math.min(H - 60, ship.y));
 
           // spawns
-          if (frame % Math.max(26, Math.round(52 - speed * 8)) === 0) spawnDrone();
+          if (frame % Math.max(38, Math.round(64 - speed * 8)) === 0) spawnDrone();
           if (frame % 95 === 0) spawnStar();
 
           // drones
